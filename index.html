@@ -63,7 +63,7 @@ h3{font-size:18px}
 .nl{display:flex;align-items:center;gap:10px;margin-bottom:2px}
 .bd{font-size:12px;line-height:1;padding:4px 6px;border:1px dashed var(--ink2);color:var(--ink2)}
 .bd.on{background:var(--blue);border:1px solid var(--blue);color:var(--onblue)}
-.fl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 32px;margin-top:28px}
+.fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin-top:28px}
 .fs span{display:block;font-size:13px;color:var(--ink2)}
 .fs select{appearance:none;width:100%;min-height:44px;font:inherit;font-size:16px;color:var(--blue);border:0;border-bottom:2px solid var(--blue);border-radius:0;padding:0 24px 0 0;text-overflow:ellipsis;cursor:pointer;background:linear-gradient(45deg,transparent 50%,var(--blue) 50%) right 8px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--blue) 50%) right 1px center/7px 7px no-repeat}
 .fs option{color:var(--ink);background:var(--paper)}
@@ -111,14 +111,33 @@ h3{font-size:18px}
 .dia .d{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4}
 .dia figcaption{font-size:13px;color:var(--ink2);margin-top:10px;line-height:1.45}
 .in{color:var(--ink2);font-size:13px;min-height:28px}
-.um h3{line-height:1.3}
-.um{border-top:1px solid var(--line);padding:12px 0}
-.um3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0 32px}
+.um{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-content:start;border-top:1px solid var(--ink);padding:16px 0 24px}
+.um h3{font-size:20px;line-height:1.2;margin-bottom:4px}
+.um3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:24px 40px}
+.um3 .um{grid-row:span 3;grid-template-rows:subgrid;row-gap:16px}
+.ic{width:64px;height:64px;overflow:visible}
+.ic,.sg,.gm{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.ic .k{stroke:var(--blue);stroke-width:2.6}
+.ic .f,.sg .f,.gm .f{fill:var(--blue);stroke:var(--blue)}
+.ic text{font:600 18px var(--disp);text-anchor:middle;fill:var(--ink);stroke:none}
+.ic text.t{font-size:20px;fill:var(--blue)}
+.ic text.o{fill:var(--onblue)}
+.um .fx,.um .ft{grid-column:1/-1}
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:1px solid var(--line);align-content:start}
+.fx div{padding:8px 0;border-bottom:1px solid var(--line)}
+.fx dt{font-size:13px;line-height:1.4;color:var(--ink2)}
+.fx dd{margin:0;font:600 20px/1.3 var(--disp);color:var(--blue)}
+.fx div:nth-child(n+3) dd{color:var(--ink)}
+.fx dd span{display:flex;align-items:center;gap:8px}
+.sg{width:20px;height:20px;flex:none;stroke:var(--blue)}
+.ft p{margin-bottom:6px}
+.ft b{font-weight:700}
+.gm{width:54px;height:20px;flex:none;stroke-width:1.5}
+.ft .ph{display:flex;align-items:center;gap:10px}
+.phs{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:24px}
+.phs button{display:flex;align-items:center;gap:10px;min-height:44px;font:600 18px/1.2 var(--disp);text-transform:uppercase;border-bottom:2px solid transparent}
+.phs button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
 .um .w,.lst .w{color:var(--ink2);font-size:13px}
-.um .w{margin-top:2px}
-.um dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:10px 0 0;font-size:13px;line-height:1.5}
-.um dt{color:var(--ink2)}
-.um dd{margin:0}
 .w2{color:var(--ink2);font-size:13px;margin:-6px 0 12px}
 a{color:var(--blue);text-underline-offset:3px}
 .pick{display:block;color:var(--blue);min-height:44px}
@@ -159,7 +178,7 @@ a{color:var(--blue);text-underline-offset:3px}
 @keyframes go{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .run{stroke-dasharray:1;animation:go .6s cubic-bezier(.77,0,.175,1) backwards}
 @media(hover:hover) and (pointer:fine){
-.stage:hover b,.roles button:hover,.in:hover,.pt:hover .nm{color:var(--blue)}
+.stage:hover b,.phs button:hover,.roles button:hover,.in:hover,.pt:hover .nm{color:var(--blue)}
 .run-h button:hover,.m:hover,.pick:hover,.nav button:hover,.gate:hover b,.gt:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .nu:hover{background:var(--blue);color:var(--onblue)}
 }
@@ -176,7 +195,6 @@ header{display:block}
 .sw{display:inline}
 .lead{margin-top:12px}
 .cols,.cols.two{grid-template-columns:1fr;gap:32px}
-.fl{grid-template-columns:repeat(2,minmax(0,1fr))}
 .row{grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px 32px}
 .mar{grid-column:1/-1}
 }
@@ -186,6 +204,7 @@ header{padding-top:20px}
 .inner #map{height:170px}
 .row{grid-template-columns:minmax(0,1fr);padding-bottom:28px}
 .fl{grid-template-columns:minmax(0,1fr)}
+.phs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
 }
 @media(prefers-reduced-motion:reduce){.run,#map .in2{animation:none}button:active{scale:1}}
 </style>
@@ -495,31 +514,31 @@ const PR=[
 ['Попроси разработчика пересказать логику: сценарии, режимы, состояния. Так видно, что он понял макеты (совет из учебника Товеровского).'],['Точные цифры «до и после» у дизайнера бывают редко, это нормально.','A/B-тест — лучший способ увидеть влияние дизайна, но в большой компании его сложно запустить.','Рост метрики не всегда заслуга дизайна: могли поменяться частота показов или аудитория.']];
 /* методы исследований: название, этапы карты, тип q/n, вопрос d/t, суть, когда, [люди, срок, результат, метод карты], 1 = нет в статье */
 const U=[
-['Проверка концепции',[3, 5],'qn','t','Выясняем, нужен ли такой продукт людям','Есть идея, но ещё нет продукта',['5–10 на интервью','1–2 недели','Ответ, нужен ли продукт и кому','hypo']],
+['Проверка концепции',[3, 5],'qn','t','Выясняем, нужен ли такой продукт людям','Есть идея, но ещё нет продукта',['5–10','1–2 недели','Ответ, нужен ли продукт и кому','hypo']],
 ['Сортировка карточек',[3, 6],'qn','t','Люди сами группируют разделы и дают им названия','Проектируешь структуру или ищешь в ней ошибки',['15–30','1 неделя','Группы разделов и слова самих людей','ia']],
-['Фокус-группа',[3],'q','t','3–10 человек обсуждают тему с модератором','Нужно понять ожидания в самом начале',['3–10 в группе','1–2 недели','Мнения, ожидания и спорные места','']],
+['Фокус-группа',[3],'q','t','3–10 человек обсуждают тему с модератором','Нужно понять ожидания в самом начале',['3–10','1–2 недели','Мнения, ожидания и спорные места','']],
 ['Этнографическое исследование',[3],'qn','dt','Наблюдаем за людьми в их обычной среде','Важно увидеть реальную работу, а не рассказ о ней',['5–10','2–4 недели','Описание реальной работы и её помех','observe']],
 ['Привлечение к проектированию',[5],'q','t','Пользователи собирают интерфейс из карточек','Нужны неожиданные идеи',['5–10','1 неделя','Наброски и доводы, почему так','codesign']],
 ['Древовидное тестирование',[6],'n','d','Ищут пункт в текстовом дереве разделов','Проверяешь навигацию без дизайна',['от 50','до недели','Доля тех, кто нашёл раздел, и где свернули','ia']],
-['Оценка предпочтений',[8],'qn','t','Варианты дизайна описывают готовыми характеристиками','Важно, какое впечатление производит дизайн',['от 20','несколько дней','Какими словами описывают дизайн','']],
+['Оценка предпочтений',[8],'qn','t','Варианты дизайна описывают готовыми характеристиками','Важно, какое впечатление производит дизайн',['от 20','2–5 дней','Какими словами описывают дизайн','']],
 ['Лабораторное исследование',[8],'q','d','Человек выполняет задания под наблюдением','Есть прототип и предположения, которые надо проверить',['5–8','1–2 недели','Список проблем и записи сессий','uxtest']],
-['Айтрекинг',[8],'qn','d','Прибор записывает, куда человек смотрит','Есть рабочая версия и вопросы к расположению элементов',['от 30 для карты взгляда','2–3 недели','Карта: куда смотрят и что пропускают','']],
+['Айтрекинг',[8],'qn','d','Прибор записывает, куда человек смотрит','Есть рабочая версия и вопросы к расположению элементов',['от 30','2–3 недели','Карта: куда смотрят и что пропускают','']],
 ['Дневники',[3, 10],'qn','t','Участники записывают ситуации, связанные с продуктом','Нужны контекст, привычки и мотивация',['10–15','2–4 недели','Хронология: когда и зачем возвращаются','']],
-['Удалённое исследование',[8, 10],'q','d','Тест по сценарию на расстоянии, с модератором или без','Нужно больше участников и меньше затрат',['5–8, без модератора от 20','до недели','Доля справившихся и места, где застряли','uxtest']],
+['Удалённое исследование',[8, 10],'q','d','Тест по сценарию на расстоянии. Без модератора нужно от 20 человек','Нужно больше участников и меньше затрат',['5–8','до недели','Доля справившихся и места, где застряли','uxtest']],
 ['5-секундный тест',[8],'q','t','Показываем экран на 5 секунд и спрашиваем, что запомнилось','Проверяешь первое впечатление',['от 20','1–2 дня','Что запомнили и за чем, по их мнению, пришли','']],
 ['Немодерируемая панель',[8, 10],'qn','dt','Группа людей сама проходит продукт и записывает мысли вслух','Продуктом пользуются долго или событие отложено',['10–30','1–3 недели','Записи с комментариями вслух','']],
-['A/B-тест',[10],'n','d','Две версии показываем двум случайным группам','Продукт работает, и трафика хватает',['по калькулятору выборки','от 2 недель','Разница в метрике между вариантами','ab']],
+['A/B-тест',[10],'n','d','Две версии показываем двум случайным группам','Продукт работает, и трафика хватает',['по расчёту','от 2 недель','Разница в метрике между вариантами','ab']],
 ['Юзабилити-бенчмаркинг',[2, 10],'n','d','Повторяем один тест и сравниваем показатели','Надо показать прогресс между версиями или сравнить с конкурентом',['от 20','2–3 недели','Время, ошибки и успешность для сравнения','']],
-['Экспертный обзор',[2, 7],'q','t','Опытный специалист описывает проблемы и советы','Нужен свежий взгляд',['2–3 эксперта','несколько дней','Список проблем с приоритетом','audit']],
-['Анализ кликстрима',[2, 10],'n','d','Смотрим, по каким экранам и в каком порядке ходят','Проверяешь, пользуются ли продуктом так, как задумано',['все, кто был в продукте','несколько дней','Путь по экранам и точки ухода','quant']],
-['Сбор обратной связи',[10],'qn','t','Короткий опрос сразу после действия','Человек только что оформил заказ или написал в поддержку',['все, кто закончил действие','постоянно','Оценка и причина сразу после действия','survey']],
-['Email-опрос',[3, 10],'qn','t','Общая анкета, обычно до 10 вопросов','Оцениваешь продукт в целом',['от 100 ответов','1–2 недели','Доли и сравнение групп','survey']],
+['Экспертный обзор',[2, 7],'q','t','Опытный специалист описывает проблемы и советы','Нужен свежий взгляд',['2–3 эксперта','2–5 дней','Список проблем с приоритетом','audit']],
+['Анализ кликстрима',[2, 10],'n','d','Смотрим, по каким экранам и в каком порядке ходят','Проверяешь, пользуются ли продуктом так, как задумано',['все','2–5 дней','Путь по экранам и точки ухода','quant']],
+['Сбор обратной связи',[10],'qn','t','Короткий опрос сразу после действия','Человек только что оформил заказ или написал в поддержку',['все','постоянно','Оценка и причина сразу после действия','survey']],
+['Email-опрос',[3, 10],'qn','t','Общая анкета, обычно до 10 вопросов','Оцениваешь продукт в целом',['от 100','1–2 недели','Доли и сравнение групп','survey']],
 ['Истинное намерение',[10],'n','dt','Спрашиваем цель на входе и результат позже','Надо понять, получают ли люди то, за чем пришли',['от 100','2–4 недели','Доля тех, кто сделал то, за чем пришёл','']],
 ['Интервью',[3, 10],'q','t','Личный разговор об опыте с продуктом','Планируешь редизайн или обновление',['5–8 на роль','1–2 недели','Истории, причины и слова людей','interview']],
 ['Коридорный тест',[5,8],'q','d','Просим нескольких человек рядом пройти сценарий','Нужно быстро найти грубые ошибки',['3–5','1 день','Самые заметные проблемы','uxtest'],1],
-['Разбор обращений',[2,10],'qn','t','Группируем жалобы и вопросы из поддержки по темам','Продукт уже работает, а времени на встречи нет',['100–200 обращений','несколько дней','Темы жалоб и как часто они встречаются','quant'],1],
+['Разбор обращений',[2,10],'qn','t','Группируем жалобы и вопросы из поддержки по темам','Продукт уже работает, а времени на встречи нет',['100+ писем','2–5 дней','Темы жалоб и как часто они встречаются','quant'],1],
 ['Тест первого клика',[6,8],'n','d','Даём задачу и смотрим, куда человек нажмёт первым','Сомневаешься, где люди будут искать действие',['от 30','1–2 дня','Карта первых нажатий','flow'],1],
-['Фальшивая дверь',[5],'n','d','Показываем кнопку будущей функции и считаем нажатия. После нажатия честно говорим, что функции ещё нет','Нужно понять спрос до разработки',['зависит от числа посетителей','1–2 недели','Доля тех, кому это интересно','hadi'],1]];
+['Фальшивая дверь',[5],'n','d','Показываем кнопку будущей функции и считаем нажатия. После нажатия честно говорим, что функции ещё нет','Нужно понять спрос до разработки',['по расчёту','1–2 недели','Доля тех, кому это интересно','hadi'],1]];
 /* что узнаём, на какую метрику влияем, для какого размера задачи */
 const UA={
 'Проверка концепции':['i','conv','novy'],
@@ -551,6 +570,34 @@ const PAIR=[
 ['Почему уходят с экрана',['Анализ кликстрима покажет, где люди уходят','Интервью объяснит почему','A/B-тест проверит исправление']],
 ['Как назвать и разложить разделы',['Сортировка карточек даст группы и слова','Древовидное тестирование покажет, находят ли нужное','Тест первого клика проверит готовый экран']],
 ['Нужна ли новая функция',['Разбор обращений покажет, просят ли о ней','Интервью раскроет, какую задачу решают люди','Фальшивая дверь измерит интерес']]];
+/* значки методов, сетка 48 */
+const IC={
+'Проверка концепции':'<circle cx="24" cy="18" r="13"/><path d="M18,30v7h12v-7M20,43h8"/><path class="k" d="M18,18l5,5 8,-9"/>',
+'Сортировка карточек':'<rect x="4" y="7" width="18" height="13"/><rect x="4" y="28" width="18" height="13"/><rect x="26" y="28" width="18" height="13"/><rect class="f" x="28" y="4" width="18" height="13" transform="rotate(8 37 10)"/>',
+'Фокус-группа':'<circle cx="10" cy="15" r="5"/><path d="M2,33a8,8 0 0 1 16,0"/><circle cx="38" cy="15" r="5"/><path d="M30,33a8,8 0 0 1 16,0"/><circle class="f" cx="24" cy="21" r="5"/><path class="k" d="M15,41a9,9 0 0 1 18,0"/>',
+'Этнографическое исследование':'<path d="M5,21L24,5L43,21V43H5Z"/><path class="k" d="M13,29q11,-11 22,0q-11,11 -22,0z"/><circle class="f" cx="24" cy="29" r="3"/>',
+'Привлечение к проектированию':'<path d="M30,7H6V42H36V30"/><path d="M12,16h12M12,24h7"/><path class="f" d="M41,6l5,5L28,31l-7,3 2,-8z"/>',
+'Древовидное тестирование':'<rect x="18" y="4" width="12" height="9"/><path d="M24,13V33M8,33V23H40V33"/><rect x="2" y="33" width="12" height="10"/><rect x="34" y="33" width="12" height="10"/><rect class="f" x="18" y="33" width="12" height="10"/>',
+'Оценка предпочтений':'<rect x="4" y="6" width="40" height="10"/><rect class="f" x="4" y="20" width="25" height="10"/><rect x="4" y="34" width="33" height="10"/>',
+'Лабораторное исследование':'<rect x="3" y="6" width="42" height="28"/><path d="M24,34v8M14,42h20"/><path class="k" d="M13,20q11,-11 22,0q-11,11 -22,0z"/><circle class="f" cx="24" cy="20" r="3"/>',
+'Айтрекинг':'<path d="M2,24Q24,2 46,24Q24,46 2,24Z"/><circle class="f" cx="24" cy="24" r="7"/><path d="M24,1v5M24,42v5"/>',
+'Дневники':'<rect x="10" y="4" width="31" height="40"/><path d="M5,13h10M5,24h10M5,35h10M21,14h13M21,32h13"/><path class="k" d="M21,23h13"/>',
+'Удалённое исследование':'<rect x="2" y="5" width="22" height="16"/><rect x="24" y="27" width="22" height="16"/><path class="k" stroke-dasharray="3 3" d="M24,13H35V27M24,35H13V21"/>',
+'5-секундный тест':'<circle cx="24" cy="27" r="17"/><path d="M24,10V4M18,4h12"/><text class="t" x="24" y="34">5</text>',
+'Немодерируемая панель':'<rect x="4" y="17" width="26" height="27"/><path d="M10,36h14"/><path class="f" d="M21,4H45V20H34L28,26V20H21Z"/>',
+'A/B-тест':'<rect x="3" y="9" width="19" height="30"/><rect class="f" x="26" y="9" width="19" height="30"/><text x="12.5" y="30">A</text><text class="o" x="35.5" y="30">B</text>',
+'Юзабилити-бенчмаркинг':'<path d="M3,43H45"/><rect x="7" y="28" width="9" height="15"/><rect x="20" y="19" width="9" height="24"/><rect class="f" x="33" y="7" width="9" height="36"/>',
+'Экспертный обзор':'<circle cx="20" cy="20" r="15"/><path d="M31,31L45,45"/><path class="k" d="M13,20l5,5 9,-10"/>',
+'Анализ кликстрима':'<circle cx="8" cy="9" r="5"/><circle cx="24" cy="24" r="5"/><circle class="f" cx="40" cy="39" r="5"/><path d="M13,9H24V19M29,24H40V34"/>',
+'Сбор обратной связи':'<path d="M4,6H44V33H22L12,43V33H4Z"/><path class="k" d="M17,14v3M31,14v3M15,22q9,8 18,0"/>',
+'Email-опрос':'<rect x="3" y="10" width="42" height="29"/><path class="k" d="M3,11L24,28L45,11"/>',
+'Истинное намерение':'<circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle class="f" cx="24" cy="24" r="4"/>',
+'Интервью':'<path d="M3,4H31V22H15L8,29V22H3Z"/><path class="f" d="M19,27H45V40H40V46L33,40H19Z"/>',
+'Коридорный тест':'<circle cx="9" cy="14" r="5"/><path d="M1,35a8,8 0 0 1 16,0"/><circle cx="39" cy="14" r="5"/><path d="M31,35a8,8 0 0 1 16,0"/><path class="k" d="M18,20H29M25,15l5,5 -5,5"/>',
+'Разбор обращений':'<path d="M8,27V21a16,16 0 0 1 32,0V27"/><rect x="3" y="26" width="10" height="14"/><rect x="35" y="26" width="10" height="14"/><path class="k" d="M40,40q0,5 -13,5"/>',
+'Тест первого клика':'<rect x="3" y="5" width="42" height="33"/><path class="f" d="M21,14V40L28,33H38Z"/>',
+'Фальшивая дверь':'<rect stroke-dasharray="4 3" x="11" y="4" width="26" height="40"/><circle class="f" cx="31" cy="25" r="3"/><path d="M4,44H44"/>'};
+const PHS=['Discovery','Delivery','Roll out'];
 const GO={u:'Понять людей и причины',p:'Найти, где спотыкаются',i:'Проверить идею или спрос',s:'Разложить разделы',m:'Измерить и сравнить'};
 const ME={conv:'Конверсия',act:'Активация',ret:'Удержание',task:'Успешность задачи',time:'Время и ошибки',sat:'Удовлетворённость',sup:'Обращения в поддержку'};
 /* шаги, которые делают почти всегда, если этап вообще нужен */
@@ -599,7 +646,7 @@ const stage=i=>{
   return `<div class="run-h"><button data-go="karta">← Вся карта</button><span>${s.ph}</span>${route?`<span>Маршрут: ${RT[route].n}</span>`:''}<span>${pad(i+1)} / ${S.length}</span></div><h2>${s.n}</h2><p class="dek head">${s.d}</p>
   ${s.st.map((x,j)=>`<section class="row${has(x)?'':' off'}" id="st${j}"><div class="mar"><span class="nl"><span class="num">${i+1}.${j+1}</span>${CORE[i+1].includes(j+1)?'<span class="bd on">Почти всегда</span>':'<span class="bd">По ситуации</span>'}</span><h3>${x[0]}</h3><p>${x[1]}</p><p class="meta">Кто: ${x[2].map(r=>R[r]).join(', ')}<br>Источник: ${srcs(x[3])}${inR(x)?'':'<br>На этом маршруте можно пропустить'}</p></div><div class="txt"><ul>${x[4].map(t=>`<li>${t}</li>`).join('')}</ul>${x[5]?`<div class="lnks">${x[5].map(k=>`<button class="m" data-go="metod-${k}">→ ${M[k][0]}</button>`).join('')}</div>`:''}</div>${fig(x)}</section>`).join('')}
   ${cols([sect('Этап готов, когда',list(s.out,'ok')),sect('Чем рискуем',list(s.risk,'bad')),PR[i].length&&sect('Из практики',list(PR[i],'')),s.sth&&sect('Что делают стейкхолдеры',`<p>${s.sth}</p>`)])}
-  ${[2,7,9].includes(i)?'<button class="pick" style="margin-top:24px" data-go="metody" data-ph="'+(i+1)+'">Подобрать метод исследования →</button>':''}
+  ${[2,7,9].includes(i)?'<button class="pick" style="margin-top:24px" data-go="metody" data-ph="'+s.ph+'">Подобрать метод исследования →</button>':''}
   <div class="nav">${pv?`<button data-go="etap-${i}">← ${pv.n}</button>`:''}${nx?`<button data-go="etap-${i+2}">${nx.n} →</button>`:'<button data-go="etap-1">Новый цикл →</button>'}</div>`;
 };
 const gate=k=>{const g=G[k];return `<div class="run-h"><button data-go="karta">← Вся карта</button><span>Переход</span></div><h2>${g.n}</h2><p class="dek head">${g.d}</p>${cols([sect('Можно идти дальше, когда',list(g.c,'ok')),sect('Если не готово',`<p>${g.no}</p>`),sect('Когда лучше остановиться',list(g.stop,'')+'<button class="m" data-go="metod-stop">→ Когда закрывать задачу</button>')])}<div class="nav"><button data-go="etap-${g.after+1}">← ${S[g.after].n}</button><button data-go="etap-${g.after+2}">${S[g.after+1].n} →</button></div>`};
@@ -613,13 +660,18 @@ const method=k=>{
 
 const library=()=>`<div class="run-h"><button data-go="karta">← Вся карта</button></div><h2>Что почитать</h2><p class="dek">Подборка по темам из заметок «Онбординг в UX». Главное из большинства материалов пересказано на карте, а по ссылке можно прочитать оригинал.</p>${cols([...LIB.map(([n,a])=>sect(n,links(a,1))),sect('Каналы',links([['Поясни за UX','https://t.me/poyasnizaux'],['Просто не грусти','https://t.me/prosto_ne_grusti']]))])}`;
 const picker=()=>{
-  const ok={size:u=>!route||UA[u[0]][2].includes(route),st:u=>!uf.st||u[1].includes(+uf.st),g:u=>!uf.g||UA[u[0]][0].split(' ').includes(uf.g),m:u=>!uf.m||UA[u[0]][1].split(' ').includes(uf.m)},F=Object.values(ok);
+  const ok={size:u=>!route||UA[u[0]][2].includes(route),st:u=>!uf.st||u[1].some(n=>S[n-1].ph===uf.st),g:u=>!uf.g||UA[u[0]][0].split(' ').includes(uf.g),m:u=>!uf.m||UA[u[0]][1].split(' ').includes(uf.m)},F=Object.values(ok);
   const a=U.filter(u=>F.every(f=>f(u))),near=a.length<4?U.filter(u=>F.filter(f=>!f(u)).length===1).slice(0,6):[],any=route||uf.st||uf.g||uf.m;
   const sel=(k,h,all,o,v)=>`<label class="fs"><span>${h}</span><select data-f="${k}"><option value="">${all}</option>${o.map(([x,l])=>`<option value="${x}"${String(v)===x?' selected':''}>${l}</option>`).join('')}</select></label>`;
-  const how=u=>(u[3]==='dt'?'И наблюдаем, и спрашиваем':u[3]==='d'?'Наблюдаем за действиями':'Спрашиваем')+(u[2]==='qn'?', получаем причины и числа':u[2]==='q'?', узнаём причины':', считаем');
-  const li=u=>`<li class="um"><h3>${u[0]}</h3><p>${u[4]}</p><p class="w">Когда: ${u[5].charAt(0).toLowerCase()+u[5].slice(1)}</p><dl><dt>Как</dt><dd>${how(u)}</dd><dt>Метрики</dt><dd>${UA[u[0]][1].split(' ').map((k,i)=>i?ME[k].toLowerCase():ME[k]).join(', ')}</dd><dt>Людей</dt><dd>${u[6][0]}</dd><dt>Срок</dt><dd>${u[6][1]}</dd><dt>Получишь</dt><dd>${u[6][2]}</dd></dl><div class="lnks">${u[1].map(n=>`<button class="m" data-go="etap-${n}">→ Этап ${pad(n)} ${S[n-1].n}</button>`).join('')}${u[6][3]?`<button class="m" data-go="metod-${u[6][3]}">→ Как делать: ${M[u[6][3]][0]}</button>`:''}</div></li>`;
+  const gems=on=>`<svg class="gm" viewBox="0 0 62 22" aria-hidden="true">${PHS.map((p,d)=>`<path${on.includes(p)?' class="f"':''} d="M${1+d*20},11l10,-9 10,9 -10,9z"/>`).join('')}</svg>`;
+  const sg={d:'<svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><path d="M1,12Q12,1 23,12Q12,23 1,12Z"/><circle class="f" cx="12" cy="12" r="3.5"/></svg>',t:'<svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2,3H22V17H11L6,22V17H2Z"/></svg>'};
+  const li=u=>{const ph=PHS.filter(p=>u[1].some(n=>S[n-1].ph===p)),ms=UA[u[0]][1].split(' ').map((k,i)=>i?ME[k].toLowerCase():ME[k]).join(', ');
+    return `<li class="um"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${IC[u[0]]}</svg><div><h3>${u[0]}</h3><p>${u[4]}</p></div>
+    <dl class="fx"><div><dt>Что делаем</dt><dd>${[...u[3]].map(k=>`<span>${sg[k]}${k==='d'?'Наблюдаем':'Спрашиваем'}</span>`).join('')}</dd></div><div><dt>Ответит</dt><dd>${u[2]==='qn'?'Почему и сколько':u[2]==='q'?'Почему':'Сколько'}</dd></div><div><dt>Людей</dt><dd>${u[6][0]}</dd></div><div><dt>Срок</dt><dd>${u[6][1]}</dd></div></dl>
+    <div class="ft"><p><b>Бери, когда</b> ${u[5].charAt(0).toLowerCase()+u[5].slice(1)}</p><p><b>Получишь:</b> ${u[6][2].charAt(0).toLowerCase()+u[6][2].slice(1)}</p><p class="w">Метрики: ${ms.toLowerCase()}</p><p class="w ph">${gems(ph)}${ph.join(', ')}</p>${u[6][3]?`<button class="m" data-go="metod-${u[6][3]}">→ Как делать: ${M[u[6][3]][0]}</button>`:''}</div></li>`};
   return `<div class="run-h">${back()}</div><h2>Методы исследований</h2><p class="dek">Начни с того, что хочешь узнать. Остальное сузит список. Один метод редко даёт полный ответ: люди говорят одно, а делают другое.</p>
-  <div class="fl">${sel('g','Что хочешь узнать','Что угодно',Object.entries(GO),uf.g)}${sel('m','На какую метрику влияем','Любая',Object.entries(ME),uf.m)}${sel('size','Размер задачи','Любой',Object.keys(RT).map(k=>[k,RT[k].n]),route)}${sel('st','Этап карты','Любой',S.map((s,i)=>[String(i+1),pad(i+1)+' '+s.n]).filter(([n])=>U.some(u=>u[1].includes(+n))),uf.st)}</div>
+  <div class="phs" role="group" aria-label="Этап карты">${[['','Вся карта'],...PHS.map(p=>[p,p])].map(([v,l])=>`<button data-pf="${v}" aria-pressed="${uf.st===v}">${gems(v?[v]:PHS)}${l}</button>`).join('')}</div>
+  <div class="fl">${sel('g','Что хочешь узнать','Что угодно',Object.entries(GO),uf.g)}${sel('m','На какую метрику влияем','Любая',Object.entries(ME),uf.m)}${sel('size','Размер задачи','Любой',Object.keys(RT).map(k=>[k,RT[k].n]),route)}</div>
   <div class="cnt"><div class="sec" role="status">${a.length?`Подходит: ${a.length} из ${U.length}`:'Ничего не подошло'}</div>${any?'<button class="m" data-reset>Сбросить</button>':''}</div>${a.length?`<ul class="um3">${a.map(li).join('')}</ul>`:'<p>Под все условия сразу метода нет. Измени одно из них.</p>'}
   ${near.length?`<div class="sec" style="margin-top:40px">Почти подходит</div><p class="w2">Не совпадает одно из условий</p><ul class="um3">${near.map(li).join('')}</ul>`:''}
   ${cols(PAIR.map(([h,x])=>sect(h,`<ol class="how">${x.map(y=>`<li>${y}</li>`).join('')}</ol>`)))}
@@ -699,6 +751,7 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.role!==undefined){role=b.dataset.role;const k=role;put(home());draw();panel.querySelector(`[data-role="${k}"]`).focus({preventScroll:true})}
   else if(b.dataset.rt!==undefined){route=b.dataset.rt;put(home());draw();panel.querySelector(`[data-rt="${route}"]`).focus({preventScroll:true})}
+  else if(b.dataset.pf!==undefined){uf.st=b.dataset.pf;put(picker());panel.querySelector(`[data-pf="${uf.st}"]`).focus({preventScroll:true})}
   else if(b.dataset.reset!==undefined){route='';Object.assign(uf,{st:'',g:'',m:''});put(picker());panel.querySelector('select').focus({preventScroll:true})}
   else if(b.dataset.go){if(b.dataset.ph)Object.assign(uf,{st:b.dataset.ph,g:'',m:''});go(b.dataset.go)}
 });
