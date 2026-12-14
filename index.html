@@ -53,10 +53,12 @@ h3{font-size:18px}
 .gate span{font-size:13px}
 .gate .d{width:10px;height:10px;background:currentColor;transform:rotate(45deg);margin-left:2px}
 .stage.off,.row.off{opacity:.55}
-.roles{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:13px}
-.roles button{min-height:36px;border-bottom:2px solid transparent}
-.roles button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
-.roles .rl{color:var(--ink2)}
+.roles{display:grid;grid-template-columns:132px minmax(0,1fr);font-size:13px}
+.roles+.roles{margin-top:24px}
+.roles .ro{display:flex;flex-wrap:wrap;gap:0 18px}
+.roles button{min-height:36px}
+.roles button[aria-pressed=true]{color:var(--blue);text-decoration:underline 2px;text-underline-offset:6px}
+.roles .rl{color:var(--ink2);line-height:36px}
 .rt{margin-top:4px}
 .way{margin:16px 0 32px}
 .way+.roles{margin-bottom:0}
@@ -110,7 +112,9 @@ h3{font-size:18px}
 .dia .r{fill:none;stroke:var(--blue);stroke-width:2.5}
 .dia .d{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4}
 .dia figcaption{font-size:13px;color:var(--ink2);margin-top:10px;line-height:1.45}
-.in{color:var(--ink2);font-size:13px;min-height:28px}
+.in{position:relative;display:block;color:var(--ink2);font-size:13px;line-height:1.5;padding:2px 0}
+.in::after{content:"";position:absolute;inset:-6px 0 -16px}
+.lst li:has(.in){margin-bottom:22px}
 .um{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-content:start;border-top:1px solid var(--ink);padding:16px 0 24px}
 .um h3{font-size:20px;line-height:1.2;margin-bottom:4px}
 .um3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:24px 40px}
@@ -186,7 +190,7 @@ button{-webkit-tap-highlight-color:transparent;transition:scale 140ms var(--out)
 button:active{scale:.97}
 .stage:active,.gate:active{scale:.99}
 .pt:active,.gt:active{scale:1;opacity:.6}
-@media(pointer:coarse){.m,.in,.roles button{min-height:44px}}
+@media(pointer:coarse){.m,.roles button{min-height:44px}.roles .rl{line-height:44px}.sec+.lnks{margin-top:-10px!important}}
 #map .in2{animation:up 240ms var(--out) backwards;animation-delay:calc(var(--k)*30ms)}
 @keyframes up{from{opacity:0}}
 @media(max-width:979px){
@@ -202,6 +206,9 @@ header{display:block}
 :root{--pad:16px}
 header{padding-top:20px}
 .inner #map{height:170px}
+.roles{grid-template-columns:minmax(0,1fr)}
+.roles .rl{line-height:1.5;margin-bottom:-4px}
+.roles+.roles{margin-top:40px}
 .row{grid-template-columns:minmax(0,1fr);padding-bottom:28px}
 .fl{grid-template-columns:minmax(0,1fr)}
 .phs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
@@ -500,7 +507,7 @@ const LIB=[
 ['Артефакты',[['Что такое CJM и почему её применяют неправильно',563,'cjm'],['CJM и Service Blueprint',642,'cjm sbp'],['JobsToBeDone ≠ Story + Interview',712,'jtbd'],['User Story и Job Story',241,'ustory'],['User Story',17,'ustory'],['Как соотносятся юзерстори и персоны',607,'persona ustory'],['Ошибки в персонах',414,'persona'],['Основы user flow','https://skillbox.ru/media/design/user-flow-basics/','flow'],['User flow и схема информационной архитектуры',745,'flow ia'],['Информационная архитектура',290,'ia'],['Value Proposition Canvas',694,'vpc']]],
 ['Интерфейс и люди',[['Ментальная модель, часть 1',30,'mental'],['Ментальная модель, часть 2',33,'mental'],['Диаграмма ментальной модели',235,'mental'],['Концептуальная и ментальная модели',225,'mental'],['Тексты в интерфейсе',69,'uitext'],['Дизайн-системы',345,'ds'],['Доступность',139,'a11y'],['Как сделать сервис доступным',356,'a11y'],['Тёмные паттерны',147,'dark'],['Эргономика',274],['Нативные и гибридные приложения',840,'native']]]];
 const url=x=>typeof x==='number'?'https://t.me/poyasnizaux/'+x:x;
-const links=(a,d)=>`<ul class="lst">${a.map(l=>`<li>${l[1]===''?l[0]:`<a href="${url(l[1])}">${l[0]}</a> <span class="w">${new URL(url(l[1])).host}</span>`}${d&&l[2]?`<br><button class="in" data-go="metod-${l[2].split(' ')[0]}">Главное на карте: ${M[l[2].split(' ')[0]][0]} →</button>`:''}</li>`).join('')}</ul>`;
+const links=(a,d)=>`<ul class="lst">${a.map(l=>`<li>${l[1]===''?l[0]:`<a href="${url(l[1])}">${l[0]}</a> <span class="w">${new URL(url(l[1])).host}</span>`}${d&&l[2]?`<button class="in" data-go="metod-${l[2].split(' ')[0]}">Главное на карте: ${M[l[2].split(' ')[0]][0]} →</button>`:''}</li>`).join('')}</ul>`;
 /* из практики: заметки из разговора с дизайнером */
 const PR=[
 ['Задача может прийти в виде метрики: «упала конверсия, нужно поднять». Решение при этом никто не называет, его ищет команда.','У внутреннего продукта метрики другие: число обращений в поддержку и ошибок.','Стейкхолдеров дели по целям: руководителю и тому, кто работает в продукте каждый день, нужно разное.'],
@@ -623,14 +630,14 @@ const put=h=>{panel.innerHTML=h;typo(panel)};
 typo($('header'));
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 
-const routeHtml=()=>{const q=RT[route];return `<div class="roles rt" role="group" aria-label="Размер задачи"><span class="rl">Размер задачи:</span><button data-rt="" aria-pressed="${!route}">Любая</button>${Object.keys(RT).map(k=>`<button data-rt="${k}" aria-pressed="${route===k}">${RT[k].n}</button>`).join('')}</div>${q?`<div class="cols way">${sect(q.n,`<p>${q.d}</p><p class="meta">Если речь о деньгах, здоровье или действии, которое нельзя отменить, тест на людях нужен при любом размере задачи.</p>`)}${sect('С чего начать',`<div class="lnks" style="margin:0">${q.m.map(k=>`<button class="m" data-go="metod-${k}">→ ${M[k][0]}</button>`).join('')}</div>`)}${sect('Что можно пропустить',list(q.skip.slice(0,-1),'')+`<p class="meta">${q.skip.at(-1)}</p>`)}</div>`:''}`};
-const rolesHtml=()=>`<div class="roles" role="group" aria-label="Фильтр по роли"><span class="rl">Чья работа:</span><button data-role="" aria-pressed="${!role}">Все</button>${FILTER.map(k=>`<button data-role="${k}" aria-pressed="${role===k}">${R[k]}</button>`).join('')}</div>`;
+const routeHtml=()=>{const q=RT[route];return `<div class="roles rt" role="group" aria-label="Размер задачи"><span class="rl">Размер задачи:</span><div class="ro"><button data-rt="" aria-pressed="${!route}">Любая</button>${Object.keys(RT).map(k=>`<button data-rt="${k}" aria-pressed="${route===k}">${RT[k].n}</button>`).join('')}</div></div>${q?`<div class="cols way">${sect(q.n,`<p>${q.d}</p><p class="meta">Если речь о деньгах, здоровье или действии, которое нельзя отменить, тест на людях нужен при любом размере задачи.</p>`)}${sect('С чего начать',`<div class="lnks" style="margin:0">${q.m.map(k=>`<button class="m" data-go="metod-${k}">→ ${M[k][0]}</button>`).join('')}</div>`)}${sect('Что можно пропустить',list(q.skip.slice(0,-1),'')+`<p class="meta">${q.skip.at(-1)}</p>`)}</div>`:''}`};
+const rolesHtml=()=>`<div class="roles" role="group" aria-label="Фильтр по роли"><span class="rl">Чья работа:</span><div class="ro"><button data-role="" aria-pressed="${!role}">Все</button>${FILTER.map(k=>`<button data-role="${k}" aria-pressed="${role===k}">${R[k]}</button>`).join('')}</div></div>`;
 const sect=(h,b)=>`<section><div class="sec">${h}</div>${b}</section>`;
 const cols=a=>(a=a.filter(Boolean),a.length?`<div class="cols${a.length===2||a.length===4?' two':''}">${a.join('')}</div>`:'');
 const list=(a,c)=>`<ul class="lst ${c}">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 
 const home=()=>{
-  let h=routeHtml()+rolesHtml()+'<div class="cols" style="margin-top:8px">',ph='';
+  let h=routeHtml()+rolesHtml()+'<div class="cols" style="margin-top:24px">',ph='';
   S.forEach((s,i)=>{
     if(s.ph!==ph){h+=ph?'</div><div>':'<div>';ph=s.ph;h+=`<div class="sec">${ph==='Roll out'?'Roll out & support':ph}</div>`}
     const k=s.st.filter(has).length,n=s.st.length;
